@@ -1,0 +1,29 @@
+@model List<Ben10OmnitrixApp.Models.Alien>
+
+@{
+    ViewData["Title"] = "Omnitrix Active";
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-4 text-success">OMNITRIX DNA ROSTER</h1>
+    <p>Select an alien to initiate transformation sequence.</p>
+</div>
+
+<div class="row">
+    @foreach (var alien in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-success h-100">
+                <img src="@alien.ImageUrl" class="card-img-top p-3" alt="@alien.Name" style="height: 200px; object-fit: contain;">
+                
+                <div class="card-body text-center d-flex flex-column justify-content-end">
+                    <h3 class="card-title">@alien.Name</h3>
+                    <p class="text-muted">@alien.Species</p>
+                    <a asp-controller="Omnitrix" asp-action="Transform" asp-route-id="@alien.Id" class="btn btn-success w-100 mt-auto">
+                        SELECT
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
